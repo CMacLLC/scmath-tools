@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Reads Protocol Studio — SCMath Teacher Tools</title>
+  <meta
+    name="description"
+    content="Prepare, project, and print the Three Reads math instructional routine using your exact classroom word problem."
+  />
+  <link rel="stylesheet" href="../../shared/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       Shared Top Bar (Prep Mode)
+       ===================================================================== -->
+  <header class="site-header no-print">
+    <div class="site-header__inner">
+      <div class="site-header__left">
+        <a class="site-header__back" href="https://scmath.org" rel="noopener">
+          <span aria-hidden="true">←</span> Back to scmath.org
+        </a>
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <a class="site-header__brand" href="../../index.html">
+          <span class="site-header__logo" aria-hidden="true">SC</span>
+          <span>Tools</span>
+        </a>
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <span class="studio-breadcrumb">Three Reads Protocol</span>
+      </div>
+
+      <div class="site-header__actions">
+        <button id="header-print-btn" class="btn btn--secondary btn--sm" type="button">
+          Print Handout
+        </button>
+        <button id="header-present-btn" class="btn btn--primary btn--sm" type="button">
+          Present Mode <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PREP MODE (Teacher Setup)
+       ===================================================================== -->
+  <main id="prep-view" class="container studio-main no-print">
+    <!-- Recent Tasks Strip -->
+    <section id="recent-tasks-section" class="recent-bar" aria-label="Recent prepared tasks" hidden>
+      <div class="recent-bar__label">Recent Tasks:</div>
+      <div id="recent-tasks-list" class="recent-bar__list"></div>
+    </section>
+
+    <!-- Step 1: Load Problem -->
+    <section id="drop-zone" class="card input-panel" aria-labelledby="input-panel-title">
+      <div class="input-panel__header">
+        <div>
+          <h1 id="input-panel-title" class="input-panel__title">1. Load Your Math Problem</h1>
+          <p class="input-panel__subtitle">
+            Paste text or a screenshot (<code>Ctrl+V</code>), import from Google Drive, or upload an image or file.
+          </p>
+        </div>
+        <div class="input-panel__quick-actions">
+          <button id="load-example-btn" class="btn btn--secondary btn--sm" type="button">
+            Load Example
+          </button>
+          <button id="clear-problem-btn" class="btn btn--ghost btn--sm" type="button">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="problem-textarea-wrap">
+        <label for="problem-input" class="sr-only">Math word problem text</label>
+        <textarea
+          id="problem-input"
+          class="problem-textarea"
+          rows="4"
+          placeholder="Paste your exact word problem here — or press Ctrl+V with a screenshot on your clipboard, or drag &amp; drop an image, PDF, Word doc, or PowerPoint file…"
+        ></textarea>
+        <div class="drop-overlay" aria-hidden="true">
+          Drop image, .txt, .pdf, .docx, or .pptx to extract text
+        </div>
+      </div>
+
+      <!-- Import Actions Row -->
+      <div class="import-toolbar">
+        <button
+          id="drive-import-btn"
+          class="btn btn--secondary btn--sm import-btn"
+          type="button"
+          title="Import a Google Doc, Slides deck, PDF, or image from Google Drive"
+        >
+          <span class="import-btn__icon" aria-hidden="true">▲</span>
+          <span>Import from Google Drive</span>
+        </button>
+
+        <button id="image-upload-btn" class="btn btn--secondary btn--sm import-btn" type="button">
+          <span class="import-btn__icon" aria-hidden="true">▣</span>
+          <span>Upload Image / Screenshot (OCR)</span>
+        </button>
+        <input
+          id="image-file-input"
+          type="file"
+          accept="image/*"
+          hidden
+          aria-hidden="true"
+        />
+
+        <button id="local-file-btn" class="btn btn--secondary btn--sm import-btn" type="button">
+          <span class="import-btn__icon" aria-hidden="true">▤</span>
+          <span>Upload File (.txt, .pdf, .docx, .pptx)</span>
+        </button>
+        <input
+          id="local-file-input"
+          type="file"
+          accept=".txt,.pdf,.docx,.pptx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+          hidden
+          aria-hidden="true"
+        />
+      </div>
+
+      <!-- OCR / File Import Progress -->
+      <div id="import-progress" class="import-progress" role="status" aria-live="polite" hidden>
+        <div class="import-progress__meta">
+          <span id="import-progress-label">Extracting text…</span>
+          <span id="import-progress-pct">0%</span>
+        </div>
+        <div class="import-progress__track">
+          <div id="import-progress-bar" class="import-progress__fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Live 3 Reads Preview & 2-Second Teacher Override -->
+    <section class="reads-section" aria-labelledby="reads-section-title">
+      <div class="reads-section__header">
+        <div>
+          <h2 id="reads-section-title" class="reads-section__title">
+            2. Review &amp; Fine-Tune the Three Reads
+          </h2>
+          <p class="reads-section__subtitle">
+            Click any word in Read 1 or Read 2 to hide or reveal it in 2 seconds (great for edge cases like <em>3-point shot</em> or <em>2nd grade</em>), or switch to <strong>Edit Text</strong> for direct edits.
+          </p>
+        </div>
+      </div>
+
+      <div id="empty-reads-state" class="card empty-state">
+        <p class="empty-state__text">
+          Enter a word problem above or click <strong>Load Example</strong> to automatically generate Read 1, Read 2, and Read 3.
+        </p>
+      </div>
+
+      <div id="reads-grid" class="reads-grid" hidden>
+        <!-- READ 1 CARD -->
+        <article class="card read-card read-card--1" data-read="1">
+          <div class="read-card__header">
+            <div class="read-card__title-group">
+              <span class="read-pill read-pill--1">Read 1</span>
+              <div>
+                <h3 class="read-card__heading">Reading Comprehension</h3>
+                <p class="read-card__meta">No numbers · No question</p>
+              </div>
+            </div>
+            <div class="read-card__controls">
+              <div class="segmented" role="group" aria-label="Read 1 editing mode">
+                <button
+                  id="r1-mode-tokens"
+                  class="segmented__btn is-active"
+                  type="button"
+                  data-read="1"
+                  data-mode="tokens"
+                >
+                  Click Words
+                </button>
+                <button
+                  id="r1-mode-text"
+                  class="segmented__btn"
+                  type="button"
+                  data-read="1"
+                  data-mode="text"
+                >
+                  Edit Text
+                </button>
+              </div>
+              <button id="r1-reset-btn" class="btn btn--ghost btn--sm" type="button" hidden>
+                Reset Auto
+              </button>
+            </div>
+          </div>
+
+          <div class="read-card__prompt-row">
+            <label for="r1-prompt-input" class="read-card__prompt-label">Guiding Prompt</label>
+            <input
+              id="r1-prompt-input"
+              class="prompt-input"
+              type="text"
+              value="What is this situation about?"
+            />
+          </div>
+
+          <div class="read-card__body">
+            <div
+              id="r1-token-editor"
+              class="token-editor"
+              role="group"
+              aria-label="Read 1 clickable words — click any word to toggle hide or show"
+            ></div>
+            <textarea
+              id="r1-text-editor"
+              class="inline-text-editor"
+              rows="4"
+              aria-label="Read 1 direct text editor"
+              hidden
+            ></textarea>
+          </div>
+
+          <div class="read-card__student-preview">
+            <span class="student-preview__label">Student view:</span>
+            <span id="r1-clean-preview" class="student-preview__text"></span>
+          </div>
+        </article>
+
+        <!-- READ 2 CARD -->
+        <article class="card read-card read-card--2" data-read="2">
+          <div class="read-card__header">
+            <div class="read-card__title-group">
+              <span class="read-pill read-pill--2">Read 2</span>
+              <div>
+                <h3 class="read-card__heading">Number Sense</h3>
+                <p class="read-card__meta">Quantities &amp; units · Question hidden</p>
+              </div>
+            </div>
+            <div class="read-card__controls">
+              <div class="segmented" role="group" aria-label="Read 2 editing mode">
+                <button
+                  id="r2-mode-tokens"
+                  class="segmented__btn is-active"
+                  type="button"
+                  data-read="2"
+                  data-mode="tokens"
+                >
+                  Click Words
+                </button>
+                <button
+                  id="r2-mode-text"
+                  class="segmented__btn"
+                  type="button"
+                  data-read="2"
+                  data-mode="text"
+                >
+                  Edit Text
+                </button>
+              </div>
+              <button id="r2-reset-btn" class="btn btn--ghost btn--sm" type="button" hidden>
+                Reset Auto
+              </button>
+            </div>
+          </div>
+
+          <div class="read-card__prompt-row">
+            <label for="r2-prompt-input" class="read-card__prompt-label">Guiding Prompt</label>
+            <input
+              id="r2-prompt-input"
+              class="prompt-input"
+              type="text"
+              value="What are the quantities and units?"
+            />
+          </div>
+
+          <div class="read-card__body">
+            <div
+              id="r2-token-editor"
+              class="token-editor"
+              role="group"
+              aria-label="Read 2 clickable words — click any word to toggle hide or show"
+            ></div>
+            <textarea
+              id="r2-text-editor"
+              class="inline-text-editor"
+              rows="4"
+              aria-label="Read 2 direct text editor"
+              hidden
+            ></textarea>
+          </div>
+
+          <div class="read-card__student-preview">
+            <span class="student-preview__label">Student view:</span>
+            <span id="r2-clean-preview" class="student-preview__text"></span>
+          </div>
+        </article>
+
+        <!-- READ 3 CARD -->
+        <article class="card read-card read-card--3" data-read="3">
+          <div class="read-card__header">
+            <div class="read-card__title-group">
+              <span class="read-pill read-pill--3">Read 3</span>
+              <div>
+                <h3 class="read-card__heading">Strategies &amp; Concepts</h3>
+                <p class="read-card__meta">Full problem revealed</p>
+              </div>
+            </div>
+            <div class="read-card__controls">
+              <button id="r3-reset-btn" class="btn btn--ghost btn--sm" type="button" hidden>
+                Reset to Original
+              </button>
+            </div>
+          </div>
+
+          <div class="read-card__prompt-row">
+            <label for="r3-prompt-input" class="read-card__prompt-label">Guiding Prompt</label>
+            <input
+              id="r3-prompt-input"
+              class="prompt-input"
+              type="text"
+              value="What strategies could we use to solve the problem?"
+            />
+          </div>
+
+          <div class="read-card__body">
+            <label for="r3-text-editor" class="sr-only">Read 3 full problem text</label>
+            <textarea
+              id="r3-text-editor"
+              class="inline-text-editor inline-text-editor--always"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="read-card__student-preview">
+            <span class="student-preview__label">Tip:</span>
+            <span class="student-preview__text">Edit directly above to refine the full problem shown in Read 3 and on the handout.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar (Launch & Print) -->
+    <section class="card launch-bar" aria-label="Presentation and printing actions">
+      <label class="print-toggle">
+        <input id="print-hide-question-toggle" type="checkbox" />
+        <span>
+          <strong>Hide overarching question on printed student sheet</strong>
+          <small>Useful when students will uncover the question live during Read 3</small>
+        </span>
+      </label>
+
+      <div class="launch-bar__buttons">
+        <button id="prep-print-btn" class="btn btn--secondary btn--lg" type="button">
+          Print Handout
+        </button>
+        <button id="prep-present-btn" class="btn btn--primary btn--lg" type="button">
+          Launch Present Mode <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PRESENT MODE (Full-Screen Smartboard View)
+       ===================================================================== -->
+  <section
+    id="present-view"
+    class="present-mode no-print"
+    aria-label="Full-screen classroom presentation mode"
+    hidden
+  >
+    <!-- Top Present Bar -->
+    <header class="present-topbar">
+      <div class="present-topbar__left">
+        <button id="exit-present-btn" class="btn btn--secondary btn--sm" type="button">
+          <span aria-hidden="true">←</span> Prep Mode
+        </button>
+      </div>
+
+      <nav class="present-steps" aria-label="Three Reads navigation">
+        <button class="present-step is-active" type="button" data-present-read="1">
+          <span class="present-step__num">1</span>
+          <span class="present-step__label">Read 1</span>
+        </button>
+        <span class="present-step__arrow" aria-hidden="true">→</span>
+        <button class="present-step" type="button" data-present-read="2">
+          <span class="present-step__num">2</span>
+          <span class="present-step__label">Read 2</span>
+        </button>
+        <span class="present-step__arrow" aria-hidden="true">→</span>
+        <button class="present-step" type="button" data-present-read="3">
+          <span class="present-step__num">3</span>
+          <span class="present-step__label">Read 3</span>
+        </button>
+      </nav>
+
+      <div class="present-topbar__right">
+        <div class="font-controls" role="group" aria-label="Text size">
+          <button id="font-dec-btn" class="btn btn--secondary btn--sm" type="button" title="Decrease text size">
+            A−
+          </button>
+          <button id="font-inc-btn" class="btn btn--secondary btn--sm" type="button" title="Increase text size">
+            A+
+          </button>
+        </div>
+
+        <button
+          id="toggle-vocab-btn"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          aria-pressed="false"
+        >
+          Vocab Spotlight
+        </button>
+
+        <button
+          id="toggle-thinking-btn"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          aria-pressed="false"
+        >
+          Visible Thinking
+        </button>
+
+        <button
+          id="fullscreen-btn"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          title="Toggle browser fullscreen"
+        >
+          Fullscreen
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Present Body (Stage + Optional Visible Thinking Board) -->
+    <div id="present-workspace" class="present-workspace">
+      <div class="present-stage">
+        <div class="present-stage__inner">
+          <div class="present-read-banner">
+            <span id="present-read-pill" class="read-pill read-pill--1">Read 1</span>
+            <span id="present-read-subtitle" class="present-read-subtitle">Reading Comprehension</span>
+          </div>
+
+          <h2 id="present-guiding-prompt" class="present-prompt">
+            What is this situation about?
+          </h2>
+
+          <div id="present-problem-card" class="present-problem-card">
+            <div id="present-problem-text" class="present-problem-text"></div>
+          </div>
+
+          <!-- Optional Vocabulary Spotlight (Read 1 only) -->
+          <aside id="vocab-spotlight" class="vocab-spotlight" aria-label="Vocabulary Spotlight" hidden>
+            <div class="vocab-spotlight__header">
+              <div>
+                <h3 class="vocab-spotlight__title">Vocabulary Spotlight</h3>
+                <p class="vocab-spotlight__hint">
+                  Tap 2–3 key terms from the problem or add your own for student access.
+                </p>
+              </div>
+              <button id="close-vocab-btn" class="btn btn--ghost btn--sm" type="button">Hide</button>
+            </div>
+
+            <div id="vocab-selected-list" class="vocab-selected-list"></div>
+
+            <div class="vocab-picker">
+              <div class="vocab-picker__suggestions">
+                <span class="vocab-picker__label">From problem:</span>
+                <div id="vocab-candidates" class="vocab-candidates"></div>
+              </div>
+              <form id="vocab-custom-form" class="vocab-custom-form">
+                <label for="vocab-term-input" class="sr-only">Key term</label>
+                <input
+                  id="vocab-term-input"
+                  class="vocab-input"
+                  type="text"
+                  placeholder="Add key word…"
+                  maxlength="40"
+                />
+                <label for="vocab-cue-input" class="sr-only">Optional student-friendly cue</label>
+                <input
+                  id="vocab-cue-input"
+                  class="vocab-input vocab-input--cue"
+                  type="text"
+                  placeholder="Optional quick cue (e.g., equal groups across)…"
+                  maxlength="90"
+                />
+                <button class="btn btn--secondary btn--sm" type="submit">Add</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Toggleable Visible Thinking Panel -->
+      <aside
+        id="thinking-panel"
+        class="thinking-panel"
+        aria-label="Visible Thinking — Live Student Ideas"
+        hidden
+      >
+        <div class="thinking-panel__header">
+          <div>
+            <h3 class="thinking-panel__title">Visible Thinking</h3>
+            <p class="thinking-panel__subtitle">Student ideas stay visible across all 3 reads</p>
+          </div>
+          <button id="close-thinking-btn" class="btn btn--ghost btn--sm" type="button">Hide</button>
+        </div>
+
+        <div class="thinking-sections">
+          <!-- Read 1 Notes -->
+          <div class="thinking-group" data-thinking-read="1">
+            <div class="thinking-group__head">
+              <span class="read-pill read-pill--1">Read 1</span>
+              <span class="thinking-group__label">Situation &amp; Context</span>
+            </div>
+            <ul id="thinking-list-1" class="thinking-list"></ul>
+            <form class="thinking-form" data-thinking-form="1">
+              <label for="thinking-input-1" class="sr-only">Add Read 1 student idea</label>
+              <input
+                id="thinking-input-1"
+                class="thinking-input"
+                type="text"
+                placeholder="Type a student idea &amp; press Enter…"
+              />
+              <button class="btn btn--secondary btn--sm" type="submit">Add</button>
+            </form>
+          </div>
+
+          <!-- Read 2 Notes -->
+          <div class="thinking-group" data-thinking-read="2">
+            <div class="thinking-group__head">
+              <span class="read-pill read-pill--2">Read 2</span>
+              <span class="thinking-group__label">Quantities &amp; Units</span>
+            </div>
+            <ul id="thinking-list-2" class="thinking-list"></ul>
+            <form class="thinking-form" data-thinking-form="2">
+              <label for="thinking-input-2" class="sr-only">Add Read 2 student idea</label>
+              <input
+                id="thinking-input-2"
+                class="thinking-input"
+                type="text"
+                placeholder="Type a quantity or unit &amp; press Enter…"
+              />
+              <button class="btn btn--secondary btn--sm" type="submit">Add</button>
+            </form>
+          </div>
+
+          <!-- Read 3 Notes -->
+          <div class="thinking-group" data-thinking-read="3">
+            <div class="thinking-group__head">
+              <span class="read-pill read-pill--3">Read 3</span>
+              <span class="thinking-group__label">Strategies &amp; Plans</span>
+            </div>
+            <ul id="thinking-list-3" class="thinking-list"></ul>
+            <form class="thinking-form" data-thinking-form="3">
+              <label for="thinking-input-3" class="sr-only">Add Read 3 student idea</label>
+              <input
+                id="thinking-input-3"
+                class="thinking-input"
+                type="text"
+                placeholder="Type a strategy idea &amp; press Enter…"
+              />
+              <button class="btn btn--secondary btn--sm" type="submit">Add</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Present Bar: Think Time Timer + Prev/Next -->
+    <footer class="present-bottombar">
+      <!-- Think Time Timer -->
+      <div id="think-timer" class="think-timer" aria-label="Think Time countdown timer">
+        <span class="think-timer__label">Think Time</span>
+        <div class="think-timer__presets" role="group" aria-label="Timer duration presets">
+          <button class="timer-preset" type="button" data-seconds="30">30s</button>
+          <button class="timer-preset is-active" type="button" data-seconds="60">60s</button>
+          <button class="timer-preset" type="button" data-seconds="90">90s</button>
+        </div>
+        <div id="timer-display" class="think-timer__display" aria-live="off">01:00</div>
+        <div class="think-timer__progress" aria-hidden="true">
+          <div id="timer-progress-fill" class="think-timer__progress-fill" style="width: 100%"></div>
+        </div>
+        <div class="think-timer__actions">
+          <button id="timer-toggle-btn" class="btn btn--dark btn--sm" type="button">Start</button>
+          <button id="timer-reset-btn" class="btn btn--ghost btn--sm" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="present-nav-buttons">
+        <span class="keyboard-hint" aria-hidden="true">← / → keys</span>
+        <button id="present-prev-btn" class="btn btn--secondary" type="button">
+          <span aria-hidden="true">←</span> Previous
+        </button>
+        <button id="present-next-btn" class="btn btn--primary" type="button">
+          Next Read <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       PRINT STUDENT SHEET (@media print — 1-Page Graphic Organizer)
+       ===================================================================== -->
+  <section id="print-sheet" class="print-sheet" aria-label="Printable student recording sheet">
+    <header class="print-sheet__header">
+      <div class="print-sheet__brand">
+        <h1 class="print-sheet__title">Three Reads Protocol</h1>
+        <span class="print-sheet__site">tools.scmath.org</span>
+      </div>
+      <div class="print-sheet__student-info">
+        <span>Name: ____________________________</span>
+        <span>Date: _______________</span>
+      </div>
+    </header>
+
+    <div class="print-sheet__task-box">
+      <div class="print-sheet__task-label">Math Task</div>
+      <div id="print-task-text" class="print-sheet__task-text"></div>
+      <div id="print-question-hidden-note" class="print-sheet__task-note" hidden>
+        (The overarching question will be uncovered together during Read 3.)
+      </div>
+    </div>
+
+    <div class="print-sheet__middle-grid">
+      <div class="print-box">
+        <div class="print-box__header">
+          <span class="print-box__badge">Read 1</span>
+          <span id="print-r1-prompt" class="print-box__prompt">What is this situation about?</span>
+        </div>
+        <div class="print-box__lines" aria-hidden="true">
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+        </div>
+      </div>
+
+      <div class="print-box">
+        <div class="print-box__header">
+          <span class="print-box__badge">Read 2</span>
+          <span id="print-r2-prompt" class="print-box__prompt">What are the quantities and units?</span>
+        </div>
+        <div class="print-box__lines" aria-hidden="true">
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+          <div class="print-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-box print-box--bottom">
+      <div class="print-box__header">
+        <span class="print-box__badge">Read 3</span>
+        <span id="print-r3-prompt" class="print-box__prompt">What strategies could we use to solve the problem?</span>
+      </div>
+      <div class="print-box__workspace"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL: Google Drive Setup Pending
+       ===================================================================== -->
+  <div id="drive-pending-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="drive-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-dialog__header">
+        <h2 id="drive-modal-title" class="modal-dialog__title">Google Drive Setup Pending</h2>
+        <button class="btn btn--ghost btn--sm" type="button" data-close-modal="drive-pending-modal">
+          Close
+        </button>
+      </div>
+      <div class="modal-dialog__body">
+        <p>
+          Google Drive import is ready to connect as soon as public browser credentials are added to
+          <code>/shared/config.js</code> (<code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_API_KEY</code>) using the non-sensitive <code>drive.file</code> scope.
+        </p>
+        <p>
+          In the meantime, you can paste any problem text or screenshot (<code>Ctrl+V</code>), or upload a local <strong>.txt</strong>, <strong>.pdf</strong>, <strong>.docx</strong>, <strong>.pptx</strong>, or image file directly in Prep Mode.
+        </p>
+      </div>
+      <div class="modal-dialog__footer">
+        <button class="btn btn--primary" type="button" data-close-modal="drive-pending-modal">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: Trim / Select Exact Problem (Multi-Slide / Multi-Paragraph)
+       ===================================================================== -->
+  <div id="trim-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="trim-modal-title" hidden>
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-dialog__header">
+        <div>
+          <h2 id="trim-modal-title" class="modal-dialog__title">Select Your Exact Problem</h2>
+          <p id="trim-modal-source" class="trim-modal__source"></p>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button" data-close-modal="trim-modal">
+          Cancel
+        </button>
+      </div>
+      <div class="modal-dialog__body">
+        <p class="trim-modal__hint">
+          Click a slide or section below to isolate it, or highlight and trim directly in the box:
+        </p>
+        <div id="trim-sections-list" class="trim-sections-list"></div>
+        <label for="trim-textarea" class="trim-textarea-label">Selected Problem Text</label>
+        <textarea id="trim-textarea" class="trim-textarea" rows="6"></textarea>
+      </div>
+      <div class="modal-dialog__footer">
+        <button id="trim-use-all-btn" class="btn btn--secondary" type="button">
+          Include All Text
+        </button>
+        <button id="trim-apply-btn" class="btn btn--primary" type="button">
+          Use Selected Problem
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toast-region" class="toast-region no-print" aria-live="polite"></div>
+
+  <script src="../../shared/config.js"></script>
+  <script src="./parser.js"></script>
+  <script src="./importers.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
