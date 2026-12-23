@@ -58,10 +58,17 @@
   let isVocabOpen = false;
   let isThinkingOpen = false;
 
-  // Think Time Timer state
+  const TIMER_MODES = {
+    think: { badge: "Think Time", badgeClass: "timer-mode-badge--think", toast: "Think time complete!" },
+    partner: { badge: "Partner Talk", badgeClass: "timer-mode-badge--partner", toast: "Partner talk time complete!" },
+    share: { badge: "Class Share", badgeClass: "timer-mode-badge--share", toast: "Share time complete!" }
+  };
+
+  // Classroom Timer state
   let timerDuration = 60;
   let timerRemaining = 60;
   let timerIntervalId = null;
+  let activeTimerMode = null; // null | "think" | "partner" | "share"
 
   // Trim modal state
   let pendingTrimFullText = "";
@@ -153,8 +160,11 @@
     },
     thinkingForms: Array.from(document.querySelectorAll("[data-thinking-form]")),
 
-    // Think Time Timer
+    // Classroom Timer
     thinkTimer: document.getElementById("think-timer"),
+    timerLabel: document.getElementById("timer-label"),
+    timerModeBadge: document.getElementById("timer-mode-badge"),
+    timerModePills: Array.from(document.querySelectorAll("[data-timer-mode]")),
     timerPresets: Array.from(document.querySelectorAll(".timer-preset")),
     timerDisplay: document.getElementById("timer-display"),
     timerProgressFill: document.getElementById("timer-progress-fill"),
@@ -705,7 +715,7 @@
   }
 
   /* =========================================================================
-     Think Time Countdown Timer
+     Classroom Countdown Timer (15s | 30s | 60s | 90s + Think/Partner/Share)
      ========================================================================= */
 
   function formatSeconds(totalSeconds) {
@@ -720,6 +730,31 @@
     const pct = timerDuration > 0 ? (timerRemaining / timerDuration) * 100 : 0;
     dom.timerProgressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
     dom.thinkTimer.classList.toggle("is-finished", timerRemaining === 0);
+
+    // Update activity mode visual state
+    dom.thinkTimer.classList.toggle("is-mode-think", activeTimerMode === "think");
+    dom.thinkTimer.classList.toggle("is-mode-partner", activeTimerMode === "partner");
+    dom.thinkTimer.classList.toggle("is-mode-share", activeTimerMode === "share");
+
+    if (activeTimerMode && TIMER_MODES[activeTimerMode]) {
+      const modeInfo = TIMER_MODES[activeTimerMode];
+      dom.timerLabel.hidden = true;
+      dom.timerModeBadge.hidden = false;
+      dom.timerModeBadge.textContent = modeInfo.badge;
+      dom.timerModeBadge.className = "timer-mode-badge " + modeInfo.badgeClass;
+    } else {
+      dom.timerLabel.hidden = false;
+      dom.timerLabel.textContent = "Timer";
+      dom.timerModeBadge.hidden = true;
+      dom.timerModeBadge.textContent = "";
+      dom.timerModeBadge.className = "timer-mode-badge";
+    }
+
+    dom.timerModePills.forEach((btn) => {
+      const isActive = btn.dataset.timerMode === activeTimerMode;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
 
     if (timerIntervalId) {
       dom.timerToggleBtn.textContent = "Pause";
@@ -736,6 +771,11 @@
     });
   }
 
+  function toggleTimerMode(mode) {
+    activeTimerMode = activeTimerMode === mode ? null : mode;
+    updateTimerUI();
+  }
+
   function startTimer() {
     if (timerRemaining <= 0) {
       timerRemaining = timerDuration;
@@ -747,7 +787,11 @@
       updateTimerUI();
       if (timerRemaining === 0) {
         pauseTimer();
-        showToast("Think Time complete!");
+        const doneMsg =
+          activeTimerMode && TIMER_MODES[activeTimerMode]
+            ? TIMER_MODES[activeTimerMode].toast
+            : "Timer complete!";
+        showToast(doneMsg);
       }
     }, 1000);
     updateTimerUI();
@@ -1172,7 +1216,13 @@
       });
     });
 
-    // Think Time Timer
+    // Classroom Timer presets, activity mode pills, Start/Pause/Reset
+    dom.timerModePills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleTimerMode(btn.dataset.timerMode);
+      });
+    });
+
     dom.timerPresets.forEach((btn) => {
       btn.addEventListener("click", () => {
         resetTimer(Number(btn.dataset.seconds));

@@ -8,43 +8,59 @@
     name="description"
     content="Free, privacy-first instructional routine tools for student-centered mathematics classrooms. Built for projectors, smartboards, and instant printable handouts."
   />
+  <link rel="icon" type="image/png" href="./shared/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./shared/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="site-header__inner">
       <div class="site-header__left">
+        <a class="site-header__brand" href="./index.html">
+          <span class="site-header__logo" aria-hidden="true">
+            <span class="site-header__logo-top">SC</span>
+            <span class="site-header__logo-bottom">Math</span>
+          </span>
+          <span class="site-header__title">SCMath Teacher Tools</span>
+        </a>
+        <span class="site-header__divider" aria-hidden="true"></span>
         <a class="site-header__back" href="https://scmath.org" rel="noopener">
           <span aria-hidden="true">←</span> Back to scmath.org
         </a>
-        <span class="site-header__divider" aria-hidden="true"></span>
-        <a class="site-header__brand" href="./index.html">
-          <span class="site-header__logo" aria-hidden="true">SC</span>
-          <span>SCMath Teacher Tools</span>
-        </a>
       </div>
       <div class="site-header__actions">
-        <a class="btn btn--primary btn--sm" href="./tools/three-reads/index.html">
+        <a class="btn btn--gold btn--sm" href="./tools/three-reads/index.html">
           Launch Three Reads
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hub-hero" aria-labelledby="hub-title">
-      <div class="hub-hero__eyebrow">tools.scmath.org · Classroom Routines</div>
-      <h1 id="hub-title" class="hub-hero__title">
-        Calm, projector-ready tools for student-centered math.
-      </h1>
-      <p class="hub-hero__subtitle">
-        Bring your exact curriculum problem, prep in seconds, and project a distraction-free
-        routine built for whole-class sense-making. Zero logins, zero student tracking, and
-        crisp 1-page printable handouts.
-      </p>
-    </section>
+  <section class="hub-banner" aria-labelledby="hub-title">
+    <div class="container">
+      <div class="hub-hero">
+        <div class="hub-hero__eyebrow">tools.scmath.org · Classroom Routines</div>
+        <h1 id="hub-title" class="hub-hero__title">
+          Calm, projector-ready tools for student-centered math.
+        </h1>
+        <div class="hub-hero__bar" aria-hidden="true"></div>
+        <p class="hub-hero__subtitle">
+          Bring your exact curriculum problem, prep in seconds, and project a distraction-free
+          routine built for whole-class sense-making. Zero logins, zero student tracking, and
+          crisp 1-page printable handouts.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section aria-label="Available and upcoming classroom tools">
+  <main class="container hub-content">
+    <section aria-labelledby="routines-heading">
+      <h2 id="routines-heading" class="hub-section-heading">Instructional Routine Studios</h2>
       <div class="hub-grid">
         <!-- Flagship Active Tool: Three Reads Protocol -->
         <article class="card tool-card tool-card--active">
@@ -52,7 +68,7 @@
             <div class="tool-card__icon tool-card__icon--three-reads" aria-hidden="true">3R</div>
             <span class="badge badge--active">Ready to Use</span>
           </div>
-          <h2 class="tool-card__title">Three Reads Protocol</h2>
+          <h3 class="tool-card__title">Three Reads Protocol</h3>
           <p class="tool-card__desc">
             Transform any word problem into a scaffolded three-read smartboard presentation in seconds
             so every student unpacks context and quantities before jumping to operations.
@@ -60,7 +76,7 @@
           <ul class="tool-card__highlights">
             <li>Paste text, screenshot OCR, Google Drive, or PDF/Word/Slides</li>
             <li>Auto-strips numbers &amp; questions with 2-second click overrides</li>
-            <li>Full-screen Present Mode, Think Time timer &amp; Visible Thinking board</li>
+            <li>Full-screen Present Mode, activity timer &amp; Visible Thinking board</li>
             <li>One-click 1-page printable student graphic organizer</li>
           </ul>
           <div class="tool-card__footer">
@@ -76,7 +92,7 @@
             <div class="tool-card__icon tool-card__icon--nw" aria-hidden="true">NW</div>
             <span class="badge badge--soon">Coming Soon</span>
           </div>
-          <h2 class="tool-card__title">Notice &amp; Wonder</h2>
+          <h3 class="tool-card__title">Notice &amp; Wonder</h3>
           <p class="tool-card__desc">
             Project any image, graph, table, or numberless scenario alongside a calm split-screen
             recording board to capture student observations and mathematical questions live.
@@ -99,7 +115,7 @@
             <div class="tool-card__icon tool-card__icon--wodb" aria-hidden="true">2×2</div>
             <span class="badge badge--soon">Coming Soon</span>
           </div>
-          <h2 class="tool-card__title">Which One Doesn’t Belong?</h2>
+          <h3 class="tool-card__title">Which One Doesn’t Belong?</h3>
           <p class="tool-card__desc">
             Build and project high-contrast 2×2 math prompts with expressions, visuals, or student
             work so every learner can construct and defend a valid mathematical argument.
@@ -122,7 +138,7 @@
       <div>
         <h3 class="principle-item__title">Built for Projectors</h3>
         <p class="principle-item__desc">
-          High-contrast typography, generous spacing, and distraction-free presentation modes readable from the back row.
+          High-contrast typography, light glare-free canvases, and distraction-free presentation modes readable from the back row.
         </p>
       </div>
       <div>
@@ -134,7 +150,7 @@
       <div>
         <h3 class="principle-item__title">Print-Ready Handouts</h3>
         <p class="principle-item__desc">
-          Every routine includes a clean, 1-page printable student recording sheet ready for copies in one click.
+          Every routine includes a clean, ink-friendly 1-page printable student recording sheet ready for copies in one click.
         </p>
       </div>
     </section>

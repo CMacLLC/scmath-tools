@@ -1,71 +1,87 @@
 /* ==========================================================================
-   SCMath Teacher Tools — Shared Classroom Design System
-   Calm, high-contrast UI engineered for smartboards, projectors, and print.
+   SCMath Teacher Tools — Shared Classroom Design System (SCMath.org Brand)
+   Primary Navy (#2C3E6B / #1E2B4D) · Signature Gold (#F6D032 / #FEF9E3)
+   Display: Oswald · Body & Math Problems: Inter / System Sans-Serif
    ========================================================================== */
 
 :root {
-  /* Core Surfaces */
-  --bg-page: #f6f7f9;
+  /* Official SCMath.org Brand Palette */
+  --sc-navy: #2c3e6b;
+  --sc-navy-deep: #1e2b4d;
+  --sc-navy-soft: #eef2f9;
+  --sc-navy-border: #c5d1e8;
+
+  --sc-gold: #f6d032;
+  --sc-gold-hover: #e5be1f;
+  --sc-gold-soft: #fef9e3;
+  --sc-gold-border: #edd05a;
+  --sc-gold-ink: #7c5900;
+
+  /* Core Light & Calm Surfaces (Projector-Friendly) */
+  --bg-page: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #eef2f6;
+  --bg-subtle: #eff3f8;
   --bg-muted: #e2e8f0;
 
   /* Ink & Contrast (WCAG AAA targets for projectors) */
-  --ink-primary: #0f172a;
+  --ink-primary: #1e2b4d;
   --ink-secondary: #334155;
   --ink-muted: #526277;
   --ink-inverse: #ffffff;
 
-  /* Brand & Interactive */
-  --brand-primary: #1d4ed8;
-  --brand-primary-hover: #1e40af;
-  --brand-soft: #eff6ff;
-  --brand-border: #bfdbfe;
+  /* Interactive Brand Mapping */
+  --brand-primary: var(--sc-navy);
+  --brand-primary-hover: var(--sc-navy-deep);
+  --brand-soft: var(--sc-navy-soft);
+  --brand-border: var(--sc-navy-border);
 
-  /* Semantic Accents for Instructional Routines / Reads */
+  /* Harmonized Semantic Accents for Three Reads (High-Contrast & Distinct) */
   --read1-accent: #0f766e;
   --read1-soft: #f0fdfa;
   --read1-border: #99f6e4;
 
-  --read2-accent: #b45309;
-  --read2-soft: #fffbeb;
-  --read2-border: #fde68a;
+  --read2-accent: #9a6b00;
+  --read2-badge-bg: var(--sc-gold);
+  --read2-badge-ink: var(--sc-navy-deep);
+  --read2-soft: var(--sc-gold-soft);
+  --read2-border: var(--sc-gold-border);
 
-  --read3-accent: #1d4ed8;
-  --read3-soft: #eff6ff;
-  --read3-border: #bfdbfe;
+  --read3-accent: var(--sc-navy);
+  --read3-soft: var(--sc-navy-soft);
+  --read3-border: var(--sc-navy-border);
 
   /* Status */
   --success: #15803d;
   --success-soft: #f0fdf4;
-  --warning: #b45309;
-  --warning-soft: #fffbeb;
+  --warning: #9a6b00;
+  --warning-soft: var(--sc-gold-soft);
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
 
   /* Borders, Radii, Shadows */
-  --border-color: #d5dde7;
+  --border-color: #d6dfec;
   --border-strong: #94a3b8;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 1px 2px rgba(30, 43, 77, 0.06);
+  --shadow-md: 0 6px 20px rgba(30, 43, 77, 0.08);
+  --shadow-lg: 0 14px 36px rgba(30, 43, 77, 0.14);
 
   /* Typography */
+  --font-display: "Oswald", "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Layout */
   --container-max: 1180px;
-  --header-height: 60px;
+  --header-height: 66px;
 
   /* Focus Ring */
-  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.32);
+  --focus-ring: 0 0 0 3px rgba(44, 62, 107, 0.32);
+  --focus-ring-on-dark: 0 0 0 3px rgba(246, 208, 50, 0.55);
 }
 
 *,
@@ -90,7 +106,7 @@ body {
 }
 
 a {
-  color: var(--brand-primary);
+  color: var(--sc-navy);
   text-decoration: none;
 }
 
@@ -124,28 +140,35 @@ select {
 }
 
 /* ==========================================================================
-   Shared Top Navigation Bar
+   Shared Top Navigation Bar (SCMath Navy + Gold Accent Border)
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-color);
-  height: var(--header-height);
+  background: var(--sc-navy);
+  color: var(--ink-inverse);
+  border-bottom: 3px solid var(--sc-gold);
+  min-height: var(--header-height);
+  box-shadow: 0 2px 10px rgba(30, 43, 77, 0.16);
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  box-shadow: var(--focus-ring-on-dark);
 }
 
 .site-header__inner {
   max-width: var(--container-max);
-  height: 100%;
+  min-height: calc(var(--header-height) - 3px);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 8px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .site-header__left {
@@ -153,15 +176,77 @@ select {
   align-items: center;
   gap: 14px;
   min-width: 0;
+  flex-wrap: wrap;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink-inverse);
+  white-space: nowrap;
+}
+
+.site-header__brand:hover {
+  text-decoration: none;
+  opacity: 0.96;
+}
+
+/* Compact yellow-and-navy SC Math badge */
+.site-header__logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--sc-gold);
+  color: var(--sc-navy-deep);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  padding: 2px;
+}
+
+.site-header__logo-top {
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+}
+
+.site-header__logo-bottom {
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+.site-header__title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-inverse);
+}
+
+.site-header__divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.24);
+  flex-shrink: 0;
 }
 
 .site-header__back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.86);
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -169,46 +254,9 @@ select {
 }
 
 .site-header__back:hover {
-  background: var(--bg-subtle);
-  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--sc-gold);
   text-decoration: none;
-}
-
-.site-header__divider {
-  width: 1px;
-  height: 20px;
-  background: var(--border-color);
-  flex-shrink: 0;
-}
-
-.site-header__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--ink-primary);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.site-header__brand:hover {
-  text-decoration: none;
-}
-
-.site-header__logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  flex-shrink: 0;
 }
 
 .site-header__actions {
@@ -231,6 +279,7 @@ select {
   margin-top: 64px;
   padding: 28px 24px 40px;
   border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
   color: var(--ink-muted);
   font-size: 0.9rem;
 }
@@ -256,7 +305,7 @@ select {
   gap: 8px;
   padding: 10px 18px;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.25;
@@ -271,27 +320,53 @@ select {
 }
 
 .btn:disabled {
-  opacity: 0.52;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn--primary {
-  background: var(--brand-primary);
+  background: var(--sc-navy);
   color: var(--ink-inverse);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: var(--brand-primary-hover);
+  background: var(--sc-navy-deep);
+  text-decoration: none;
+}
+
+/* Signature SCMath Gold button — always paired with deep navy #1E2B4D text */
+.btn--gold {
+  background: var(--sc-gold);
+  color: var(--sc-navy-deep);
+  border-color: var(--sc-gold);
+  font-weight: 700;
+}
+
+.btn--gold:hover:not(:disabled) {
+  background: var(--sc-gold-hover);
+  border-color: var(--sc-gold-hover);
+  text-decoration: none;
+}
+
+.btn--on-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-inverse);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--on-dark:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
   text-decoration: none;
 }
 
 .btn--dark {
-  background: var(--ink-primary);
+  background: var(--sc-navy-deep);
   color: var(--ink-inverse);
 }
 
 .btn--dark:hover:not(:disabled) {
-  background: #1e293b;
+  background: var(--sc-navy);
   text-decoration: none;
 }
 
@@ -302,8 +377,8 @@ select {
 }
 
 .btn--secondary:hover:not(:disabled) {
-  background: var(--bg-subtle);
-  border-color: var(--border-strong);
+  background: var(--sc-navy-soft);
+  border-color: var(--sc-navy);
   text-decoration: none;
 }
 
@@ -319,13 +394,13 @@ select {
 }
 
 .btn--sm {
-  padding: 7px 12px;
+  padding: 7px 13px;
   font-size: 0.875rem;
 }
 
 .btn--lg {
   padding: 13px 24px;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   border-radius: var(--radius-md);
 }
 
@@ -337,18 +412,18 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .badge--active {
-  background: var(--success-soft);
-  color: var(--success);
-  border: 1px solid #bbf7d0;
+  background: var(--sc-gold);
+  color: var(--sc-navy-deep);
+  border: 1px solid var(--sc-gold-border);
 }
 
 .badge--soon {
@@ -365,48 +440,77 @@ select {
 }
 
 /* ==========================================================================
-   Hub Landing Page Specific Styles
+   Hub Landing Page — SCMath Navy Hero Banner + Clean White Tool Cards
    ========================================================================== */
 
+.hub-banner {
+  background: linear-gradient(135deg, var(--sc-navy) 0%, var(--sc-navy-deep) 100%);
+  color: var(--ink-inverse);
+  padding: 52px 0 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .hub-hero {
-  padding: 56px 0 36px;
-  max-width: 760px;
+  max-width: 800px;
 }
 
 .hub-hero__eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--brand-primary);
+  color: var(--sc-gold);
   margin-bottom: 14px;
 }
 
 .hub-hero__title {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.85rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--ink-primary);
+  font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ink-inverse);
+}
+
+.hub-hero__bar {
+  width: 78px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--sc-gold);
+  margin-bottom: 20px;
 }
 
 .hub-hero__subtitle {
   margin: 0;
-  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
-  color: var(--ink-secondary);
-  line-height: 1.6;
+  font-size: clamp(1.04rem, 1.8vw, 1.18rem);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.62;
+  max-width: 680px;
+}
+
+.hub-content {
+  padding-top: 36px;
+}
+
+.hub-section-heading {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sc-navy-deep);
 }
 
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
-  margin-top: 20px;
 }
 
 .tool-card {
@@ -416,14 +520,18 @@ select {
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
+.tool-card--active {
+  border-top: 4px solid var(--sc-navy);
+}
+
 .tool-card--active:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--brand-border);
+  border-color: var(--sc-navy);
 }
 
 .tool-card--soon {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border-style: dashed;
 }
 
@@ -442,39 +550,42 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .tool-card__icon--three-reads {
-  background: var(--brand-soft);
-  color: var(--brand-primary);
-  border: 1px solid var(--brand-border);
+  background: var(--sc-navy);
+  color: var(--sc-gold);
+  border: 1px solid var(--sc-navy-deep);
 }
 
 .tool-card__icon--nw {
-  background: var(--read1-soft);
-  color: var(--read1-accent);
-  border: 1px solid var(--read1-border);
+  background: var(--sc-navy-soft);
+  color: var(--sc-navy);
+  border: 1px solid var(--sc-navy-border);
 }
 
 .tool-card__icon--wodb {
-  background: var(--read2-soft);
-  color: var(--read2-accent);
-  border: 1px solid var(--read2-border);
+  background: var(--sc-gold-soft);
+  color: var(--sc-navy-deep);
+  border: 1px solid var(--sc-gold-border);
 }
 
 .tool-card__title {
   margin: 0 0 10px;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--sc-navy-deep);
 }
 
 .tool-card__desc {
-  margin: 0 0 22px;
-  font-size: 0.98rem;
+  margin: 0 0 20px;
+  font-size: 0.97rem;
   color: var(--ink-secondary);
   line-height: 1.6;
   flex: 1;
@@ -498,7 +609,7 @@ select {
 
 .tool-card__highlights li::before {
   content: "•";
-  color: var(--brand-primary);
+  color: var(--sc-navy);
   font-weight: 800;
 }
 
@@ -511,8 +622,9 @@ select {
 }
 
 .hub-principles {
-  margin-top: 48px;
+  margin-top: 40px;
   padding: 24px 28px;
+  border-left: 4px solid var(--sc-gold);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
@@ -520,9 +632,12 @@ select {
 
 .principle-item__title {
   margin: 0 0 6px;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sc-navy-deep);
 }
 
 .principle-item__desc {
@@ -539,7 +654,7 @@ select {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.56);
+  background: rgba(30, 43, 77, 0.56);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
@@ -579,8 +694,11 @@ select {
 
 .modal-dialog__title {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--sc-navy-deep);
 }
 
 .modal-dialog__body {
@@ -615,8 +733,9 @@ select {
 }
 
 .toast {
-  background: var(--ink-primary);
+  background: var(--sc-navy-deep);
   color: var(--ink-inverse);
+  border-left: 4px solid var(--sc-gold);
   padding: 12px 16px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -637,7 +756,7 @@ select {
 }
 
 /* ==========================================================================
-   Shared Print Baseline
+   Shared Print Baseline (Clean & Ink-Friendly)
    ========================================================================== */
 
 @media print {
@@ -657,13 +776,13 @@ select {
 
 @media (max-width: 640px) {
   .site-header__inner {
-    padding: 0 14px;
+    padding: 8px 14px;
   }
   .container {
     padding: 0 14px;
   }
-  .hub-hero {
-    padding: 36px 0 24px;
+  .hub-banner {
+    padding: 36px 0 40px;
   }
   .tool-card {
     padding: 22px;

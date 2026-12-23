@@ -8,33 +8,43 @@
     name="description"
     content="Prepare, project, and print the Three Reads math instructional routine using your exact classroom word problem."
   />
+  <link rel="icon" type="image/png" href="../../shared/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="../../shared/styles.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- =====================================================================
-       Shared Top Bar (Prep Mode)
+       Shared Top Bar (Prep Mode — SCMath Navy & Gold)
        ===================================================================== -->
   <header class="site-header no-print">
     <div class="site-header__inner">
       <div class="site-header__left">
-        <a class="site-header__back" href="https://scmath.org" rel="noopener">
-          <span aria-hidden="true">←</span> Back to scmath.org
-        </a>
-        <span class="site-header__divider" aria-hidden="true"></span>
         <a class="site-header__brand" href="../../index.html">
-          <span class="site-header__logo" aria-hidden="true">SC</span>
-          <span>Tools</span>
+          <span class="site-header__logo" aria-hidden="true">
+            <span class="site-header__logo-top">SC</span>
+            <span class="site-header__logo-bottom">Math</span>
+          </span>
+          <span class="site-header__title">SCMath Teacher Tools</span>
         </a>
         <span class="site-header__divider" aria-hidden="true"></span>
         <span class="studio-breadcrumb">Three Reads Protocol</span>
+        <span class="site-header__divider" aria-hidden="true"></span>
+        <a class="site-header__back" href="https://scmath.org" rel="noopener">
+          <span aria-hidden="true">←</span> Back to scmath.org
+        </a>
       </div>
 
       <div class="site-header__actions">
-        <button id="header-print-btn" class="btn btn--secondary btn--sm" type="button">
+        <button id="header-print-btn" class="btn btn--on-dark btn--sm" type="button">
           Print Handout
         </button>
-        <button id="header-present-btn" class="btn btn--primary btn--sm" type="button">
+        <button id="header-present-btn" class="btn btn--gold btn--sm" type="button">
           Present Mode <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -564,22 +574,60 @@
       </aside>
     </div>
 
-    <!-- Bottom Present Bar: Think Time Timer + Prev/Next -->
+    <!-- Bottom Present Bar: Classroom Timer + Activity Mode Pills + Prev/Next -->
     <footer class="present-bottombar">
-      <!-- Think Time Timer -->
-      <div id="think-timer" class="think-timer" aria-label="Think Time countdown timer">
-        <span class="think-timer__label">Think Time</span>
+      <!-- Classroom Timer -->
+      <div id="think-timer" class="think-timer" aria-label="Classroom countdown timer">
+        <div class="think-timer__status">
+          <span id="timer-label" class="think-timer__label">Timer</span>
+          <span id="timer-mode-badge" class="timer-mode-badge" hidden></span>
+        </div>
+
+        <div class="timer-modes" role="group" aria-label="Activity mode">
+          <button
+            class="timer-mode-pill"
+            type="button"
+            data-timer-mode="think"
+            aria-pressed="false"
+            title="Set room expectation to independent Think time (click again to clear)"
+          >
+            Think
+          </button>
+          <button
+            class="timer-mode-pill"
+            type="button"
+            data-timer-mode="partner"
+            aria-pressed="false"
+            title="Set room expectation to Partner talk (click again to clear)"
+          >
+            Partner
+          </button>
+          <button
+            class="timer-mode-pill"
+            type="button"
+            data-timer-mode="share"
+            aria-pressed="false"
+            title="Set room expectation to whole-class Share (click again to clear)"
+          >
+            Share
+          </button>
+        </div>
+
+        <span class="think-timer__sep" aria-hidden="true"></span>
+
         <div class="think-timer__presets" role="group" aria-label="Timer duration presets">
+          <button class="timer-preset" type="button" data-seconds="15">15s</button>
           <button class="timer-preset" type="button" data-seconds="30">30s</button>
           <button class="timer-preset is-active" type="button" data-seconds="60">60s</button>
           <button class="timer-preset" type="button" data-seconds="90">90s</button>
         </div>
+
         <div id="timer-display" class="think-timer__display" aria-live="off">01:00</div>
         <div class="think-timer__progress" aria-hidden="true">
           <div id="timer-progress-fill" class="think-timer__progress-fill" style="width: 100%"></div>
         </div>
         <div class="think-timer__actions">
-          <button id="timer-toggle-btn" class="btn btn--dark btn--sm" type="button">Start</button>
+          <button id="timer-toggle-btn" class="btn btn--primary btn--sm" type="button">Start</button>
           <button id="timer-reset-btn" class="btn btn--ghost btn--sm" type="button">Reset</button>
         </div>
       </div>
