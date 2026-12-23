@@ -192,36 +192,14 @@ select {
   opacity: 0.96;
 }
 
-/* Compact yellow-and-navy SC Math badge */
-.site-header__logo {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background: var(--sc-gold);
-  color: var(--sc-navy-deep);
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+/* Official SC Math brand icon (shared/favicon.png) */
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-  padding: 2px;
-}
-
-.site-header__logo-top {
-  font-size: 0.98rem;
-  letter-spacing: 0.03em;
-}
-
-.site-header__logo-bottom {
-  font-size: 0.66rem;
-  letter-spacing: 0.02em;
-  font-family: var(--font-sans);
-  font-weight: 800;
 }
 
 .site-header__title {

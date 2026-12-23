@@ -14,6 +14,7 @@
 
 ## SCMath.org Brand & Visual System
 All tools must inherit the official SCMath.org visual identity:
+- **Logo & Favicon:** All tools must reuse `shared/favicon.png` for both the `<head>` favicon (`rel="icon"` and `rel="apple-touch-icon"`) and the top navbar icon (`<img class="brand-icon">`). Never recreate the SC Math logo with custom CSS badges or SVG fallbacks.
 - **Primary Navy:** `#2C3E6B` (deep `#1E2B4D` for dark text, strong borders, and hover states).
 - **Signature SCMath Gold:** `#F6D032` (soft tint `#FEF9E3` for subtle highlights). Always pair gold backgrounds with deep navy `#1E2B4D` text for WCAG-compliant high contrast.
 - **Typography:** Load Google Font `Oswald` (or `Barlow Condensed`) for bold display headings and header titles, paired with `Inter` / system sans-serif for readable body copy and word problems. Never use condensed all-caps typography for the math problem text itself.
