@@ -11,6 +11,6 @@
  * belong here.
  */
 window.SCMATH_CONFIG = Object.freeze({
-  GOOGLE_CLIENT_ID: "",
-  GOOGLE_API_KEY: ""
+  GOOGLE_CLIENT_ID: "505848287614-sd8noj5bo6dp9nk5vg45k96a9kptje1i.apps.googleusercontent.com",
+  GOOGLE_API_KEY: "AIzaSyCR_cE41Q8Y0eZIbfE2Dsu5SG-DiyNKa2g"
 });
